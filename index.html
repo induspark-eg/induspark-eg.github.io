@@ -15,7 +15,7 @@ body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--b
 h1{text-align:center;font-size:1.5rem;margin:14px 0 4px}
 .sub{text-align:center;color:var(--muted);margin-bottom:22px;line-height:1.7}
 .steps{display:flex;gap:8px;margin-bottom:20px}
-.step-dot{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem;background:var(--card)}
+.step-dot{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem;background:var(--card);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .step-dot.active{border-color:var(--blue);color:#fff;background:linear-gradient(135deg,rgba(41,182,232,.25),rgba(46,196,166,.25))}
 .step-dot.done{border-color:var(--mint);color:var(--mint)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px}
@@ -51,9 +51,9 @@ progress{width:100%;height:10px;margin-top:14px;accent-color:var(--mint)}
 <p class="sub">مسابقة الابتكار وريادة الأعمال<br>كلية الصناعة والطاقة - جامعة برج العرب التكنولوجية<br>كل الخانات إجبارية، املأ البيانات بدقة في 3 خطوات</p>
 
 <div class="steps">
-<div class="step-dot active" id="dot1">١- بيانات المتقدم</div>
-<div class="step-dot" id="dot2">٢- بيانات المشروع</div>
-<div class="step-dot" id="dot3">٣- بيانات المشرف</div>
+<div class="step-dot active" id="dot1" onclick="tabGo(1)">١- بيانات المتقدم</div>
+<div class="step-dot" id="dot2" onclick="tabGo(2)">٢- بيانات المشروع</div>
+<div class="step-dot" id="dot3" onclick="tabGo(3)">٣- بيانات المشرف</div>
 </div>
 
 <form id="form" novalidate>
@@ -156,7 +156,9 @@ const KEY='sb_publishable_i-CbHOiVVAB0AhNnCadCAg_rE-1vfHo';
 const $=id=>document.getElementById(id);
 $('field').addEventListener('change',e=>$('field_other_wrap').classList.toggle('hidden',e.target.value!=='أخرى'));
 
+let currentPage=1;
 function showPage(n){
+  currentPage=n;
   [1,2,3].forEach(i=>{
     $('page'+i).classList.toggle('hidden',i!==n);
     $('dot'+i).className='step-dot'+(i===n?' active':i<n?' done':'');
@@ -212,6 +214,12 @@ function validate(page){
   box.style.display='none';return true;
 }
 function goPage(n){if(validate(n-1))showPage(n);}
+function tabGo(n){
+  if(n===currentPage)return;
+  if(n<currentPage){showPage(n);return;}
+  for(let p=currentPage;p<n;p++){if(!validate(p)){showPage(p);return;}}
+  showPage(n);
+}
 
 async function upload(path,file){
   const r=await fetch(SB+'/storage/v1/object/induspark-media/'+path,{
