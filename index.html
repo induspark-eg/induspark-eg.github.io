@@ -60,7 +60,7 @@ progress{width:100%;height:10px;margin-top:14px;accent-color:var(--mint)}
 <!-- الصفحة 1 -->
 <section class="card" id="page1">
 <h2>بيانات المتقدم</h2>
-<label>الاسم ثلاثي <span class="req">*</span></label>
+<label>اسم العضو الأول ثلاثي <span class="req">*</span></label>
 <input id="full_name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد علي">
 <label>رقم الموبايل <span class="req">*</span></label>
 <input id="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx">
@@ -182,7 +182,7 @@ function toggleSecond(){
 function validate(page){
   const e=[];
   if(page===1){
-    if(!triple(val('full_name')))e.push('اكتب الاسم ثلاثي');
+    if(!triple(val('full_name')))e.push('اكتب اسم العضو الأول ثلاثي');
     if(!mobile(val('phone')))e.push('اكتب رقم موبايل صحيح 11 رقم يبدأ بـ01');
     if(!mobile(val('guardian_phone')))e.push('اكتب رقم موبايل ولي الأمر صحيح 11 رقم يبدأ بـ01');
     if(!val('grade'))e.push('اكتب الصف الدراسي');
