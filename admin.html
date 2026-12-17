@@ -81,6 +81,7 @@ async function load(){
       <tr><td class="k">البريد الإلكتروني</td><td dir="ltr">${esc(r.email)}</td></tr>
       <tr><td class="k">السن</td><td>${esc(r.age)}</td></tr>
       <tr><td class="k">عدد أعضاء الفريق</td><td>${esc(r.team_size)}</td></tr>
+      ${r.second_member_name?`<tr><td class="k">العضو التاني</td><td>${esc(r.second_member_name)}</td></tr>`:''}
       <tr><td class="k">نبذة المشروع وطريقة التشغيل</td><td>${esc(r.project_summary)}</td></tr>
       <tr><td class="k">المشاكل اللي بيحلها</td><td>${esc(r.project_problems)}</td></tr>
       <tr><td class="k">المشرف</td><td>${esc(r.supervisor_name)} - <span dir="ltr">${esc(r.supervisor_phone)}</span> - <span dir="ltr">${esc(r.supervisor_email)}</span></td></tr>

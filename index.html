@@ -78,8 +78,12 @@ progress{width:100%;height:10px;margin-top:14px;accent-color:var(--mint)}
 <input id="id_file" type="file" accept="image/*">
 <p class="hint">صورة واضحة، بحد أقصى 10 ميجا</p>
 <label>عدد أعضاء الفريق <span class="req">*</span></label>
-<input id="team_size" type="number" min="1" max="2" inputmode="numeric">
+<input id="team_size" type="number" min="1" max="2" inputmode="numeric" oninput="toggleSecond()">
 <div class="warn">⚠️ تنبيه: لا يزيد عدد أعضاء الفريق عن عضوين فقط، والثالث هيستبعد</div>
+<div id="secondWrap" class="hidden">
+<label>اسم العضو التاني ثلاثي <span class="req">*</span></label>
+<input id="second_member_name" type="text" placeholder="الاسم ثلاثي للعضو التاني في الفريق">
+</div>
 <div class="err" id="err1"></div>
 <div class="nav"><button type="button" class="btn-next" onclick="goPage(2)">التالي ←</button></div>
 </section>
@@ -169,6 +173,10 @@ function fileOk(id,maxMB){
   if(f.size>maxMB*1024*1024)return 'حجم الملف أكبر من '+maxMB+' ميجا';
   return '';
 }
+function toggleSecond(){
+  const t=parseInt(val('team_size'));
+  $('secondWrap').classList.toggle('hidden',t!==2);
+}
 function validate(page){
   const e=[];
   if(page===1){
@@ -183,6 +191,7 @@ function validate(page){
     const t=parseInt(val('team_size'));
     if(!t||t<1)e.push('اكتب عدد أعضاء الفريق');
     else if(t>2)e.push('عدد أعضاء الفريق لا يزيد عن عضوين فقط، والثالث هيستبعد');
+    else if(t===2&&!triple(val('second_member_name')))e.push('اكتب اسم العضو التاني ثلاثي');
   }
   if(page===2){
     if(!val('project_name'))e.push('اكتب اسم المشروع');
@@ -231,6 +240,7 @@ $('form').addEventListener('submit',async ev=>{
       id,full_name:val('full_name'),phone:val('phone'),guardian_phone:val('guardian_phone'),
       grade:val('grade'),affiliation:val('affiliation'),email:val('email'),age:parseInt(val('age')),
       id_file_path:idPath,team_size:parseInt(val('team_size')),
+      second_member_name:parseInt(val('team_size'))===2?val('second_member_name'):null,
       project_name:val('project_name'),
       field:val('field')==='أخرى'?val('field_other'):val('field'),
       project_summary:val('project_summary'),project_problems:val('project_problems'),
