@@ -81,7 +81,13 @@ async function load(){
       <tr><td class="k">البريد الإلكتروني</td><td dir="ltr">${esc(r.email)}</td></tr>
       <tr><td class="k">السن</td><td>${esc(r.age)}</td></tr>
       <tr><td class="k">عدد أعضاء الفريق</td><td>${esc(r.team_size)}</td></tr>
-      ${r.second_member_name?`<tr><td class="k">العضو التاني</td><td>${esc(r.second_member_name)}</td></tr>`:''}
+      ${r.second_member_name?`<tr><td class="k">العضو التاني</td><td>${esc(r.second_member_name)}</td></tr>
+      <tr><td class="k">موبايل العضو التاني</td><td dir="ltr">${esc(r.second_phone||'')}</td></tr>
+      <tr><td class="k">موبايل ولي أمر العضو التاني</td><td dir="ltr">${esc(r.second_guardian_phone||'')}</td></tr>
+      <tr><td class="k">الصف الدراسي للعضو التاني</td><td>${esc(r.second_grade||'')}</td></tr>
+      <tr><td class="k">جهة العضو التاني</td><td>${esc(r.second_affiliation||'')}</td></tr>
+      <tr><td class="k">بريد العضو التاني</td><td dir="ltr">${esc(r.second_email||'')}</td></tr>
+      <tr><td class="k">سن العضو التاني</td><td>${esc(r.second_age||'')}</td></tr>`:''}
       <tr><td class="k">نبذة المشروع وطريقة التشغيل</td><td>${esc(r.project_summary)}</td></tr>
       <tr><td class="k">المشاكل اللي بيحلها</td><td>${esc(r.project_problems)}</td></tr>
       <tr><td class="k">المشرف</td><td>${esc(r.supervisor_name)} - <span dir="ltr">${esc(r.supervisor_phone)}</span> - <span dir="ltr">${esc(r.supervisor_email)}</span></td></tr>
@@ -89,6 +95,7 @@ async function load(){
     </table>
     <div style="margin-top:12px">
       <button class="btn-file" onclick="openFile('${esc(r.id_file_path)}')">شهادة الميلاد / الرقم القومي</button>
+      ${r.second_id_file_path?`<button class="btn-file" onclick="openFile('${esc(r.second_id_file_path)}')">شهادة ميلاد / رقم قومي العضو التاني</button>`:''}
       <button class="btn-file" onclick="openFile('${esc(r.video_path)}')">فيديو المشروع</button>
       <button class="btn-file" onclick="openFile('${esc(r.project_image_path)}')">صورة المشروع</button>
       <button class="btn-del" onclick="del('${esc(r.id)}')">حذف التقديم</button>

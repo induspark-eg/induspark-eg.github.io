@@ -81,8 +81,24 @@ progress{width:100%;height:10px;margin-top:14px;accent-color:var(--mint)}
 <input id="team_size" type="number" min="1" max="2" inputmode="numeric" oninput="toggleSecond()">
 <div class="warn">⚠️ تنبيه: لا يزيد عدد أعضاء الفريق عن عضوين فقط، والثالث هيستبعد</div>
 <div id="secondWrap" class="hidden">
+<h3 style="margin:18px 0 4px;color:var(--mint)">بيانات العضو التاني</h3>
 <label>اسم العضو التاني ثلاثي <span class="req">*</span></label>
 <input id="second_member_name" type="text" placeholder="الاسم ثلاثي للعضو التاني في الفريق">
+<label>رقم موبايل العضو التاني <span class="req">*</span></label>
+<input id="second_phone" type="tel" placeholder="01xxxxxxxxx">
+<label>رقم موبايل ولي أمر العضو التاني <span class="req">*</span></label>
+<input id="second_guardian_phone" type="tel" placeholder="01xxxxxxxxx">
+<label>الصف الدراسي للعضو التاني <span class="req">*</span></label>
+<input id="second_grade" type="text" placeholder="مثال: الصف الثاني الثانوي / الفرقة الأولى">
+<label>الجهة التابع لها العضو التاني <span class="req">*</span></label>
+<input id="second_affiliation" type="text" placeholder="اسم المدرسة أو الجامعة أو الجهة">
+<label>البريد الإلكتروني للعضو التاني <span class="req">*</span></label>
+<input id="second_email" type="email" placeholder="example@mail.com">
+<label>سن العضو التاني <span class="req">*</span></label>
+<input id="second_age" type="number" min="5" max="80" inputmode="numeric">
+<label>صورة شهادة الميلاد أو الرقم القومي للعضو التاني <span class="req">*</span></label>
+<input id="second_id_file" type="file" accept="image/*">
+<p class="hint">صورة واضحة، بحد أقصى 10 ميجا</p>
 </div>
 <div class="err" id="err1"></div>
 <div class="nav"><button type="button" class="btn-next" onclick="goPage(2)">التالي ←</button></div>
@@ -193,7 +209,16 @@ function validate(page){
     const t=parseInt(val('team_size'));
     if(!t||t<1)e.push('اكتب عدد أعضاء الفريق');
     else if(t>2)e.push('عدد أعضاء الفريق لا يزيد عن عضوين فقط، والثالث هيستبعد');
-    else if(t===2&&!triple(val('second_member_name')))e.push('اكتب اسم العضو التاني ثلاثي');
+    else if(t===2){
+      if(!triple(val('second_member_name')))e.push('اكتب اسم العضو التاني ثلاثي');
+      if(!mobile(val('second_phone')))e.push('اكتب رقم موبايل العضو التاني صحيح 11 رقم يبدأ بـ01');
+      if(!mobile(val('second_guardian_phone')))e.push('اكتب رقم موبايل ولي أمر العضو التاني صحيح 11 رقم يبدأ بـ01');
+      if(!val('second_grade'))e.push('اكتب الصف الدراسي للعضو التاني');
+      if(!val('second_affiliation'))e.push('اكتب الجهة التابع لها العضو التاني');
+      if(!emailOk(val('second_email')))e.push('اكتب البريد الإلكتروني للعضو التاني صحيح');
+      const age2=parseInt(val('second_age'));if(!age2||age2<5||age2>80)e.push('اكتب سن العضو التاني صحيح');
+      const f2=fileOk('second_id_file',10);if(f2)e.push('صورة شهادة الميلاد أو الرقم القومي للعضو التاني: '+f2);
+    }
   }
   if(page===2){
     if(!val('project_name'))e.push('اكتب اسم المشروع');
@@ -241,14 +266,25 @@ $('form').addEventListener('submit',async ev=>{
   btn.disabled=true;btn.textContent='جاري الإرسال...';prog.classList.remove('hidden');prog.value=10;
   const id=crypto.randomUUID();
   try{
-    const idPath=await upload(id+'/id-'+crypto.randomUUID()+'.'+ext($('id_file').files[0]),$('id_file').files[0]);prog.value=35;
+    const idPath=await upload(id+'/id-'+crypto.randomUUID()+'.'+ext($('id_file').files[0]),$('id_file').files[0]);prog.value=25;
+    const isTwo=parseInt(val('team_size'))===2;
+    let secondIdPath=null;
+    if(isTwo){secondIdPath=await upload(id+'/second-id-'+crypto.randomUUID()+'.'+ext($('second_id_file').files[0]),$('second_id_file').files[0]);}
+    prog.value=35;
     const videoPath=await upload(id+'/video-'+crypto.randomUUID()+'.'+ext($('video_file').files[0]),$('video_file').files[0]);prog.value=65;
     const imgPath=await upload(id+'/project-'+crypto.randomUUID()+'.'+ext($('project_image').files[0]),$('project_image').files[0]);prog.value=85;
     const row={
       id,full_name:val('full_name'),phone:val('phone'),guardian_phone:val('guardian_phone'),
       grade:val('grade'),affiliation:val('affiliation'),email:val('email'),age:parseInt(val('age')),
       id_file_path:idPath,team_size:parseInt(val('team_size')),
-      second_member_name:parseInt(val('team_size'))===2?val('second_member_name'):null,
+      second_member_name:isTwo?val('second_member_name'):null,
+      second_phone:isTwo?val('second_phone'):null,
+      second_guardian_phone:isTwo?val('second_guardian_phone'):null,
+      second_grade:isTwo?val('second_grade'):null,
+      second_affiliation:isTwo?val('second_affiliation'):null,
+      second_email:isTwo?val('second_email'):null,
+      second_age:isTwo?parseInt(val('second_age')):null,
+      second_id_file_path:secondIdPath,
       project_name:val('project_name'),
       field:val('field')==='أخرى'?val('field_other'):val('field'),
       project_summary:val('project_summary'),project_problems:val('project_problems'),
