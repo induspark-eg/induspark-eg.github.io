@@ -61,7 +61,7 @@ async function del(id){
   catch(e){alert('الحذف فشل');}
 }
 async function load(){
-  CODE=document.getElementById('code').value.trim()||CODE;
+  CODE=(document.getElementById('code').value.trim()||CODE).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
   let rows;
   try{rows=await rpc('list_induspark_submissions',{p_code:CODE});}
   catch(e){document.getElementById('err').style.display='block';return;}
@@ -69,7 +69,7 @@ async function load(){
   document.getElementById('login').classList.add('hidden');
   const list=document.getElementById('list');
   if(!rows.length){list.innerHTML='<div class="card">لسه مفيش تقديمات وصلت.</div>';return;}
-  list.innerHTML='<p class="sub">عدد التقديمات: '+rows.length+'</p>'+rows.map(r=>`
+  list.innerHTML='<p class="sub">عدد التقديمات: '+rows.length+'</p><div class="row" style="margin-bottom:16px"><button onclick="load()">🔄 تحديث التقديمات</button></div>'+rows.map(r=>`
   <div class="card">
     <h3>${esc(r.project_name)} - ${esc(r.field)}</h3>
     <table>
