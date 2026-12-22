@@ -62,13 +62,6 @@ async function del(id){
 }
 async function load(){
   CODE=(
-function exportExcel(){
-  if(!ROWS.length){alert('لسه مفيش تقديمات');return;}
-  const cols=[['full_name','اسم العضو الأول'],['phone','موبايل العضو الأول'],['guardian_phone','موبايل ولي أمر العضو الأول'],['grade','الصف الدراسي'],['affiliation','الجهة'],['email','البريد الإلكتروني'],['age','السن'],['team_size','عدد أعضاء الفريق'],['second_member_name','اسم العضو التاني'],['second_phone','موبايل العضو التاني'],['second_guardian_phone','موبايل ولي أمر العضو التاني'],['second_grade','الصف الدراسي للعضو التاني'],['second_affiliation','جهة العضو التاني'],['second_email','بريد العضو التاني'],['second_age','سن العضو التاني'],['project_name','اسم المشروع'],['field','المجال'],['project_summary','نبذة المشروع وطريقة التشغيل'],['project_problems','المشاكل اللي بيحلها'],['supervisor_name','اسم المشرف'],['supervisor_phone','موبايل المشرف'],['supervisor_email','بريد المشرف'],['created_at','تاريخ التقديم']];
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const csv='\ufeff'+cols.map(c=>q(c[1])).join(',')+'\n'+ROWS.map(r=>cols.map(c=>q(c[0]==='created_at'?new Date(r[c[0]]).toLocaleString('ar-EG'):r[c[0]])).join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='induspark-submissions.csv';a.click();URL.revokeObjectURL(a.href);
-}
 document.getElementById('code').value.trim()||CODE).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
   let rows;
   try{rows=await rpc('list_induspark_submissions',{p_code:CODE});}
@@ -111,6 +104,13 @@ document.getElementById('code').value.trim()||CODE).replace(/[٠-٩]/g,d=>'٠١�
   </div>`).join('');
 }
 
+function exportExcel(){
+  if(!ROWS.length){alert('لسه مفيش تقديمات');return;}
+  const cols=[['full_name','اسم العضو الأول'],['phone','موبايل العضو الأول'],['guardian_phone','موبايل ولي أمر العضو الأول'],['grade','الصف الدراسي'],['affiliation','الجهة'],['email','البريد الإلكتروني'],['age','السن'],['team_size','عدد أعضاء الفريق'],['second_member_name','اسم العضو التاني'],['second_phone','موبايل العضو التاني'],['second_guardian_phone','موبايل ولي أمر العضو التاني'],['second_grade','الصف الدراسي للعضو التاني'],['second_affiliation','جهة العضو التاني'],['second_email','بريد العضو التاني'],['second_age','سن العضو التاني'],['project_name','اسم المشروع'],['field','المجال'],['project_summary','نبذة المشروع وطريقة التشغيل'],['project_problems','المشاكل اللي بيحلها'],['supervisor_name','اسم المشرف'],['supervisor_phone','موبايل المشرف'],['supervisor_email','بريد المشرف'],['created_at','تاريخ التقديم']];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv='\ufeff'+cols.map(c=>q(c[1])).join(',')+'\n'+ROWS.map(r=>cols.map(c=>q(c[0]==='created_at'?new Date(r[c[0]]).toLocaleString('ar-EG'):r[c[0]])).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='induspark-submissions.csv';a.click();URL.revokeObjectURL(a.href);
+}
 function exportExcel(){
   if(!ROWS.length){alert('لسه مفيش تقديمات');return;}
   const cols=[['full_name','اسم العضو الأول'],['phone','موبايل العضو الأول'],['guardian_phone','موبايل ولي أمر العضو الأول'],['grade','الصف الدراسي'],['affiliation','الجهة'],['email','البريد الإلكتروني'],['age','السن'],['team_size','عدد أعضاء الفريق'],['second_member_name','اسم العضو التاني'],['second_phone','موبايل العضو التاني'],['second_guardian_phone','موبايل ولي أمر العضو التاني'],['second_grade','الصف الدراسي للعضو التاني'],['second_affiliation','جهة العضو التاني'],['second_email','بريد العضو التاني'],['second_age','سن العضو التاني'],['project_name','اسم المشروع'],['field','المجال'],['project_summary','نبذة المشروع وطريقة التشغيل'],['project_problems','المشاكل اللي بيحلها'],['supervisor_name','اسم المشرف'],['supervisor_phone','موبايل المشرف'],['supervisor_email','بريد المشرف'],['created_at','تاريخ التقديم']];
